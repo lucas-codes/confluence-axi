@@ -15,10 +15,10 @@
     "README.md"
   ],
   "engines": {
-    "node": "v26.13.1"
+    "node": "26.14.0"
   },
   "volta": {
-    "node": "24.22.3"
+    "node": "24.23.0"
   },
   "scripts": {
     "build": "bun build src/index.ts --target=node --outdir=dist && chmod +x bin/confluence-axi",
