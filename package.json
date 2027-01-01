@@ -1,6 +1,6 @@
 {
   "name": "@lucaslim/confluence-axi",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Read-only CLI for Confluence Cloud with compact text and JSON output",
   "license": "MIT",
   "repository": {
