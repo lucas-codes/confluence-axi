@@ -1,9 +1,19 @@
 {
-  "name": "confluence-axi",
+  "name": "@lucaslim/confluence-axi",
   "version": "0.1.0",
-  "description": "Owned, exact-origin read-only Confluence CLI",
+  "description": "Read-only CLI for Confluence Cloud with compact text and JSON output",
   "license": "MIT",
-  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lucas-codes/confluence-axi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lucas-codes/confluence-axi/issues"
+  },
+  "homepage": "https://github.com/lucas-codes/confluence-axi#readme",
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "bin": {
     "confluence-axi": "bin/confluence-axi"
@@ -15,7 +25,7 @@
     "README.md"
   ],
   "engines": {
-    "node": "26.15.1"
+    "node": ">=22"
   },
   "volta": {
     "node": "26.15.1"
@@ -24,13 +34,12 @@
     "build": "bun build src/index.ts --target=node --outdir=dist && chmod +x bin/confluence-axi",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"src/__tests__/*.test.ts\"",
-    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+    "prepublishOnly": "npm run typecheck && npm test",
+    "prepack": "npm run build"
   },
   "devDependencies": {
+    "@toon-format/toon": "4.4.0",
     "@types/node": "26.6.12",
     "typescript": "7.1.2"
-  },
-  "dependencies": {
-    "@toon-format/toon": "4.4.0"
   }
 }

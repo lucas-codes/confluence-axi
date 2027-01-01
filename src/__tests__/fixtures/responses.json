@@ -6,7 +6,7 @@
       "accountId": "007",
       "displayName": ""
     },
-    "output": "origin: \"https://example.atlassian.net\"\nversion: 0.1.0\nauth: ok\naccountId: \"007\"\ndisplayName: \"\"\nhelp[2]: confluence-axi spaces,confluence-axi search -q <CQL>\n"
+    "output": "origin: \"https://example.atlassian.net\"\nversion: <VERSION>\nauth: ok\naccountId: \"007\"\ndisplayName: \"\"\nhelp[2]: confluence-axi spaces,confluence-axi search -q <CQL>\n"
   },
   {
     "args": [
@@ -17,7 +17,7 @@
       "accountId": "abc",
       "displayName": "null"
     },
-    "output": "origin: \"https://example.atlassian.net\"\nversion: 0.1.0\nauth: ok\naccountId: abc\ndisplayName: \"null\"\nhelp[2]: confluence-axi spaces,confluence-axi search -q <CQL>\n"
+    "output": "origin: \"https://example.atlassian.net\"\nversion: <VERSION>\nauth: ok\naccountId: abc\ndisplayName: \"null\"\nhelp[2]: confluence-axi spaces,confluence-axi search -q <CQL>\n"
   },
   {
     "args": [

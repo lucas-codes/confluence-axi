@@ -1,6 +1,15 @@
 # confluence-axi
 
-Owned, local-only, read-only Confluence CLI. The only allowed origin is your own `https://<name>.atlassian.net` site, taken from `ATLASSIAN_SITE` (HTTPS, port 443). Native fetch, no Atlassian SDK. Compact responses use the official `@toon-format/toon` encoder, pinned to `4.1.1` (TOON specification 4.1), bundled into the build. This is **not** the public registry package with the same name.
+Read-only CLI for Confluence Cloud. It sends requests only to your configured `https://<name>.atlassian.net` site. The CLI uses native fetch and bundles the official `@toon-format/toon` encoder for compact output.
+
+## Install
+
+Use Node.js 22 or later. Install the scoped package. The unscoped `confluence-axi` package is unrelated.
+
+```sh
+npm install -g @lucaslim/confluence-axi
+confluence-axi --help
+```
 
 ## License
 
@@ -8,7 +17,7 @@ MIT — see [LICENSE](LICENSE).
 
 ## Local development
 
-Use Volta-pinned Node `24.21.0` and Bun. Source tests require Node `>=22.18.0`; the compiled launcher supports Node `>=22`.
+Use the Node version pinned in `package.json` and Bun.
 
 From your local checkout, without credentials:
 
@@ -20,18 +29,11 @@ npm run build
 ./bin/confluence-axi --help
 ```
 
-For local installation, create a symlink to the built checkout (keep that checkout in place):
+The launcher loads `dist/index.js` and never installs or updates itself. Rebuild after source changes.
 
-```sh
-mkdir -p "$HOME/.local/bin"
-ln -s "$PWD/bin/confluence-axi" "$HOME/.local/bin/confluence-axi"
-# Ensure ~/.local/bin is on PATH.
-confluence-axi --help
-```
+## Releases
 
-If a target already exists, inspect it rather than overwrite it. The launcher resolves its symlink to load the adjacent `dist/index.js`; runtime needs Node `>=22`, but no `node_modules` or Bun. Dependency installation and source tests require Node `>=22.18.0`; Bun is required only to build.
-
-No registry CLI installation, lifecycle installation hooks, credential files, disk caches or runtime temp files. Build artifacts are local and ignored by Git. Rebuild after changing source; the launcher never installs or updates itself.
+Squash PRs with a Conventional Commit title. On pushes to `main`, Release Please updates the release PR. Merging that PR creates a GitHub release and publishes the new version to npm using trusted publishing with provenance. The workflow skips versions already on npm.
 
 ## Setup
 

@@ -5,10 +5,10 @@ description: Read Confluence search results, spaces, pages, immediate page child
 
 # confluence-axi
 
-Use the audited local `~/.local/bin/confluence-axi` symlink installed following the README, never a registry package with this name or the Confluence MCP server. Read CLI help for the full grammar and the local README for schemas/limits.
+Use the `confluence-axi` executable installed from `@lucaslim/confluence-axi`. Avoid the unrelated unscoped package and the Confluence MCP server. Read CLI help for the full grammar and the local README for schemas/limits.
 
 ```sh
-"$HOME/.local/bin/confluence-axi" --help
+confluence-axi --help
 ```
 
 Configuration comes from the invocation environment only: `ATLASSIAN_SITE` (`<name>.atlassian.net` or `https://<name>.atlassian.net`), `ATLASSIAN_EMAIL` and nonempty `ATLASSIAN_API_TOKEN`. The token must be a non-scoped Basic token (see the README Setup section for how to generate one) and the account must have Confluence read access. The origin resolved from `ATLASSIAN_SITE` is the only allowed host; do not attempt to override it. If any variable is absent, report the required variables to the user, never inspect secrets, attempt login or auto-retry under secret injection.
@@ -16,7 +16,7 @@ Configuration comes from the invocation environment only: `ATLASSIAN_SITE` (`<na
 The explicit status smoke command is:
 
 ```sh
-"$HOME/.local/bin/confluence-axi" status
+confluence-axi status
 ```
 
 Commands:

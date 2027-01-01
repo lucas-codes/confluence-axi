@@ -1,4 +1,5 @@
 import type { Args } from './args.ts';
+import { VERSION } from './help.ts';
 import { collection } from './args.ts';
 import { navigation, nextCursor, request } from './api.ts';
 import type { Fetch } from './api.ts';
@@ -40,7 +41,7 @@ export async function load(args: Args, basic: string, fetcher: Fetch, hidden: st
     const type=string(data,'type'), accountId=string(data,'accountId');
     const displayName=string(data,'displayName'), publicName=string(data,'publicName');
     if(!['known','user'].includes(type ?? '') || !accountId?.trim()) throw new Failure('bad_response','Response did not identify an authenticated user');
-    return {origin,version:'0.1.0',auth:'ok',accountId,displayName:displayName ?? publicName};
+    return {origin,version:VERSION,auth:'ok',accountId,displayName:displayName ?? publicName};
   }
   if(command==='page') {
     if(string(data,'id')!==id) throw new Failure('bad_response','Page ID mismatch');
