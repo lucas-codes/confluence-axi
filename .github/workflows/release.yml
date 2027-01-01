@@ -18,6 +18,7 @@ jobs:
       issues: write
       pull-requests: write
     outputs:
+      sha: ${{ steps.release.outputs.sha }}
       release_created: ${{ steps.release.outputs.release_created }}
     steps:
       # Keeps one release PR open with the next version and changelog; merging it tags and releases.
@@ -36,6 +37,12 @@ jobs:
       id-token: write # npm trusted publishing (OIDC); provenance is attached automatically
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release-please.outputs.sha }}
+      - name: Verify the release matches the npm provenance source
+        env:
+          RELEASE_SHA: ${{ needs.release-please.outputs.sha }}
+        run: test "$RELEASE_SHA" = "$GITHUB_SHA" && test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26.15.1'
