@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import { decode } from '@toon-format/toon';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import pkg from '../../package.json' with { type: 'json' };
 import { main } from '../index.ts';
 import { request, resolveOrigin } from '../api.ts';
 import { spawnSync } from 'node:child_process';
@@ -82,7 +83,7 @@ test('locked official-encoder response fixtures', async () => {
   const fixtures=JSON.parse(readFileSync(new URL('./fixtures/responses.json',import.meta.url),'utf8')) as {args:string[];data:unknown;output:string}[];
   for(const fixture of fixtures) {
     const compact=await run(fixture.args,fixture.data);
-    assert.equal(compact.output,fixture.output,JSON.stringify(fixture.args));
+    assert.equal(compact.output,fixture.output.replace('<VERSION>',pkg.version),JSON.stringify(fixture.args));
     const json=await run([...fixture.args,'--json'],fixture.data);
     assert.deepEqual(decode(compact.output,{strict:true}),json.value);
   }

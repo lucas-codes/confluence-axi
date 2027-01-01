@@ -1,6 +1,7 @@
 import type { Args } from './args.ts';
+import pkg from '../package.json' with { type: 'json' };
 
-export const VERSION = '0.1.0';
+export const VERSION = pkg.version;
 export function responseHints(value: Record<string,unknown>, args: Args): Record<string,unknown> {
   function shortened(v: unknown): boolean {
     if(!v || typeof v!=='object') return false;
